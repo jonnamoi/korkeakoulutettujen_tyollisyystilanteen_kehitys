@@ -1,0 +1,2 @@
+# korkeakoulutettujen_tyollisyystilanteen_kehitys
+Tarkastellaan koorkeakoulutettujen työllisyystilanteen kehittymistä x vuosien ajalta.
