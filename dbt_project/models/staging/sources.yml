@@ -1,0 +1,8 @@
+version: 2
+
+sources:
+  - name: raw
+    schema: main
+    tables:
+      - name: raw_tyokay_115d
+        description: "Tilastokeskuksen taulu 115d (tyokay), 18-64-vuotiaat, koko maa. Ladattu sellaisenaan."

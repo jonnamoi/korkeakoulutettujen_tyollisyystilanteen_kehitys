@@ -1,0 +1,7 @@
+tyollisyys:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: ../projekti.duckdb
+      threads: 1

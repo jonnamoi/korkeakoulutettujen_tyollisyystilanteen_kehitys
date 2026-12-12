@@ -1,0 +1,6 @@
+koulutusaste_raw,koulutus,taso,jarjestys
+Yhteensä,Yhteensä,yhteensa,0
+3-4 Toinen aste tai erikoisammattikoulutusaste,Toinen aste,toinen_aste,1
+5-6 Alin korkea-aste tai alempi korkeakouluaste,Alempi korkeakoulu,korkeakoulu,2
+7-8 Ylempi korkeakouluaste tai tutkijakoulutusaste,Ylempi korkeakoulu,korkeakoulu,3
+"9, X Ei perusasteen jälkeistä tutkintoa tai koulutusaste tuntematon",Ei perusasteen jälkeistä,ei_tutkintoa,4

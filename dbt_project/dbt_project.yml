@@ -1,0 +1,14 @@
+name: 'tyollisyys'
+version: '1.0.0'
+profile: 'tyollisyys'
+
+model-paths: ["models"]
+seed-paths: ["seeds"]
+test-paths: ["tests"]
+
+models:
+  tyollisyys:
+    staging:
+      +materialized: view
+    marts:
+      +materialized: table
