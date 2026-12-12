@@ -46,7 +46,6 @@
 ### dbt-projekti
 - Projektirakenne `dbt_project/` (`dbt_project.yml`, `profiles.yml`, `models/`, `seeds/`, `tests/`)
 - `dbt debug` läpi (yhteys DuckDB-tietokantaan toimii)
-- Ratkaistu ongelma: konfiguraatiotiedostot olivat tyhjiä, koska ne jäivät tallentamatta
 - Lähdemäärittely `models/staging/sources.yml`
 - Staging-malli `stg_tyokay_115d`:
   - muuttaa vuosisarakkeet riveiksi (`unpivot`)
