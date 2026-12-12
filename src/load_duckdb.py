@@ -1,4 +1,3 @@
-"""Lataa uusin raakadata DuckDB:n raw-tauluun."""
 from pathlib import Path
 import duckdb
 
