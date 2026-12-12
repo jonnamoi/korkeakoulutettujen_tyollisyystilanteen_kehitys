@@ -4,7 +4,6 @@ import duckdb
 RAW_DIR = Path("data/raw")
 DB_PATH = "projekti.duckdb"
 
-
 def main():
     files = sorted(RAW_DIR.glob("tyokay_115d_*.csv"))
     if not files:

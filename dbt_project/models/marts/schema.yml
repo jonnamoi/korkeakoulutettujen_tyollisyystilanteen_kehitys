@@ -1,0 +1,16 @@
+version: 2
+
+models:
+  - name: fct_tyottomyys_koulutusaste
+    description: "Työttömyysaste vuosittain ja koulutusasteittain, 18-64-vuotiaat, koko maa."
+    columns:
+      - name: vuosi
+        data_tests:
+          - not_null
+      - name: koulutus
+        data_tests:
+          - not_null
+      - name: tyottomyysaste
+        description: "Työttömät / työvoima * 100"
+        data_tests:
+          - not_null

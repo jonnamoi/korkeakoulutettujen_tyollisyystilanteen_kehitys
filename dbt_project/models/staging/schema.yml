@@ -1,0 +1,33 @@
+version: 2
+
+models:
+  - name: stg_tyokay_115d
+    description: "Tilastokeskuksen taulu 115d pitkässä muodossa: yksi rivi per toiminta, koulutusaste ja vuosi."
+    columns:
+      - name: toiminta
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values:
+                  - "Yhteensä"
+                  - "Työvoima"
+                  - "Työlliset"
+                  - "Työttömät"
+                  - "Työvoiman ulkopuolella olevat"
+                  - "0-14 -vuotiaat"
+                  - "Opiskelijat, koululaiset"
+                  - "Varusmiehet, siviilipalvelusmiehet"
+                  - "Eläkeläiset"
+                  - "Muut työvoiman ulkopuolella olevat"
+      - name: koulutusaste_raw
+        description: "Koulutusaste sellaisenaan lähteestä."
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_education')
+                field: koulutusaste_raw
+      - name: vuosi
+        data_tests:
+          - not_null
