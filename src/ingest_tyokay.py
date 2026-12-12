@@ -1,14 +1,13 @@
 import time
 from datetime import datetime, timezone
 from pathlib import Path
-
 import requests
 
 URL = "https://pxdata.stat.fi/PXWeb/api/v1/fi/StatFin/tyokay/115d.px"
 RAW_DIR = Path("data/raw")
 FETCH_ALL = {"vuosi", "koulutusaste", "pääasiallinen toiminta"}
 
-
+# virhekoodit, mikäli liian monta kutsua tai palvelimella virhe 
 def call_api(method, url, retries=3, **kwargs):
     for attempt in range(1, retries + 1):
         r = requests.request(method, url, timeout=60, **kwargs)
@@ -17,7 +16,7 @@ def call_api(method, url, retries=3, **kwargs):
             continue
         r.raise_for_status()
         return r
-    r.raise_for_status()  # viimeinen yritys epäonnistui
+    r.raise_for_status()
 
 
 def build_query(meta):
@@ -36,7 +35,7 @@ def build_query(meta):
         query.append({"code": v["code"], "selection": selection})
     return query
 
-
+# datan siirtäminen csv-tiedostoon ja päivämäärän lisääminen tiedoston perään
 def main():
     meta = call_api("GET", URL).json()
     query = build_query(meta)
@@ -48,7 +47,7 @@ def main():
     RAW_DIR.mkdir(parents=True, exist_ok=True)
     stamp = datetime.now(timezone.utc).strftime("%Y%m%d")
     path = RAW_DIR / f"tyokay_115d_{stamp}.csv"
-    path.write_bytes(resp.content)   # sama päivä korvaa saman tiedoston (idempotentti)
+    path.write_bytes(resp.content)
     print(f"Tallennettu {path} ({len(resp.content)} tavua)")
 
 
