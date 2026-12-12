@@ -53,13 +53,13 @@
   - muuntaa arvot luvuiksi (`try_cast`)
   - säilyttää `source_file` ja `loaded_at`
   - tarkistettu: 1 900 riviä (10 × 5 × 38), vuodet 1987–2024, luvut täsmäävät notebookiin
+- Putkessa on automaattiset laatutestit, jotka tarkistavat täydellisyyden, sallitut arvot ja viite-eheyden.
 
 ### Versionhallinta
 - `.gitignore`: `.venv/`, `*.duckdb`, `data/raw/*.csv`, dbt:n `logs/` ja `target/`, `.DS_Store`
 - Periaate: repoon vain koodi ja asetukset, ei tuloksia eikä koneeseen sidottuja tiedostoja
 
 ## Tekemättä
-- dbt-testit (`not_null`, arvoalueet, summatarkistus `Yhteensä` vs. osat, join ei pudota rivejä)
 - Lähteen tuoreustarkistus (`source freshness`)
 - dbt docs: kenttäkuvaukset ja lineage-kaavio
 - GitHub Actions -automaatio (ajastettu ajo: haku → lataus → `dbt build`)
